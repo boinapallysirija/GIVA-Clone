@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GIVA Clone</title>
+     <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        header h2 {
+            color: #B76E79;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #7b3f00;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url("https://images.unsplash.com/photo-1608042314453-ae338d80c427") no-repeat center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+        }
+
+        /* Products */
+        .products {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .product-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        
+        .card {
+            width: 220px;
+            margin: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #fff;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+            
+        
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;   /* shows full image */
+            padding: 10px;
+            transition: 0.3s;
+
+        }
+        .card:hover img {
+            transform: scale(1.1);
+        }
+        
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .card p {
+            color: #7b3f00;
+            font-weight: bold;
+        }
+
+        .card button {
+            background: #B76E79; /* rose gold */
+            border-radius: 20px;
+            width: 90%;
+            margin: 10px auto;
+            display: block;
+        }
+        
+
+        .card button:hover {
+            background: #5a2e00;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        /* Cart Icon */
+        .cart-icon {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        #cart-count {
+            background: #B76E79;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 8px;
+            font-size: 12px;
+        }
+
+        .cart-box {
+            position: fixed;
+            top: 0;
+            right: -300px;   /* hidden initially */
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            border-left: 1px solid #ddd;
+            padding: 20px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            overflow-y: auto;
+            transition: 0.3s;
+        }
+
+        .cart-box.active {
+            right: 0;
+        }
+
+        #cartItems li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        #cartItems img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <h2>GIVA</h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Rings</a>
+            <a href="#">Necklaces</a>
+            <a href="#">Earrings</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search jewellery..." onkeyup="searchProducts()">
+            <button>🔍</button>
+        </div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+    <div id="cartBox" class="cart-box">
+        <h3>
+            Your Cart 
+            <span onclick="toggleCart()" style="float:right; cursor:pointer;">❌</span>
+        </h3>
+        <ul id="cartItems"></ul>
+        <p id="totalPrice">Total: ₹0</p>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Artistic Aura Designs✨</h1>
+    </section>
+
+
+    <!-- Products -->
+    <section class="products">
+        <h2>Our Collection</h2>
+
+        <div class="product-container">
+
+            <div class="card product-card">
+                <img src="ring.giva.webp">
+                <h3>Ring</h3>
+                <p>₹999</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Ring',999,'ring.giva.webp')">Add to Cart</button>
+            </div>
+
+            <div class="card product-card">
+                <img src="chain.giva.jpg">
+                <h3>Necklace</h3>
+                <p>₹1499</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Necklace',1499,'chain.giva.jpg')">Add to Cart</button>
+            </div>
+
+            <div class="card product-card">
+                <img src="earrings.giva.jpg">
+                <h3>Earrings</h3>
+                <p>₹799</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Earrings',799,'earrings.giva.jpg')">Add to Cart</button>
+            </div>
+
+            <div class="card product-card">
+                <img src="bracelet.giva.webp">
+                <h3>Bracelet</h3>
+                <p>₹1299</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Bracelet',1299,'bracelet.giva.webp')">Add to Cart</button>
+            </div>
+
+            <div class="card product-card">
+                <img src="anklet.giva.jpg">
+                <h3>Anklet</h3>
+                <p>₹899</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Anklet',899,'anklet.giva.jpg')">Add to Cart</button>
+            </div>
+
+            <!-- Diamond Ring -->
+            <div class="card product-card">
+                <img src="diamondring.giva.jpg">
+                <h3>Diamond Ring</h3>
+                <p>₹1999</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Diamond Ring',1999,'diamondring.giva.jpg')">Add to Cart</button>
+            </div>
+
+            <!-- Gold Chain -->
+            <div class="card product-card">
+                <img src="goldchain.giva.jpg">
+                <h3>Gold Chain</h3>
+                <p>₹2499</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Gold Chain',2499,'goldchain.giva.jpg')">Add to Cart</button>
+            </div>
+
+            <!-- Hoop Earrings -->
+            <div class="card product-card">
+                <img src="hoopearrings.giva.jpg">
+                <h3>Hoop Earrings</h3>
+                <p>₹1299</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Hoop Earrings',1299,'hoopearrings.giva.jpg')">Add to Cart</button>
+            </div>
+
+            <!-- Charm Bracelet -->
+            <div class="card product-card">
+                <img src="diamondbracelet.giva.webp">
+                <h3>Charm Bracelet</h3>
+                <p>₹3599</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Charm Bracelet',1599,'diamondbracelet.giva.webp')">Add to Cart</button>
+            </div>
+
+            <!-- Pearl Necklace -->
+            <div class="card product-card">
+                <img src="pearlnecklace.giva.webp">
+                <h3>Pearl Necklace</h3>
+                <p>₹2199</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Pearl Necklace',2199,'pearlnecklace.giva.webp')">Add to Cart</button>
+            </div>
+
+            <!-- Silver Bracelet -->
+            <div class="card product-card">
+                <img src="silverbracelet.giva.webp">
+                <h3>Silver Bracelet</h3>
+                <p>₹1399</p>
+                <span class="wishlist">♡</span>
+                <button onclick="addToCart('Silver Bracelet',1399,'silverbracelet.giva.webp')">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 GIVA Clone | Designed by You</p>
+    </footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price, image) {
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;   // increase if already exists
+    } else {
+        cart.push({ name, price, image, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+}
+
+function displayCart() {
+    let cartItems = document.getElementById("cartItems");
+    let totalPrice = document.getElementById("totalPrice");
+    let cartCount = document.getElementById("cart-count");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <img src="${item.image}" width="40">
+        ${item.name} - ₹${item.price}
+
+        <button onclick="decreaseQty(${index})">➖</button>
+        ${item.quantity}
+        <button onclick="increaseQty(${index})">➕</button>
+
+        <button onclick="removeItem(${index})">❌</button>
+    `;
+
+    cartItems.appendChild(li);
+
+    total += item.price * item.quantity;
+});
+    cartCount.innerText = cart.length;
+    totalPrice.innerText = "Total: ₹" + total;
+}
+
+function increaseQty(index) {
+    cart[index].quantity++;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function decreaseQty(index) {
+    if (cart[index].quantity > 1) {
+        cart[index].quantity--;
+    } else {
+        cart.splice(index, 1); // remove if 0
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function toggleCart() {
+    let cartBox = document.getElementById("cartBox");
+    cartBox.classList.toggle("active");
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);   // remove item
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();  // refresh cart
+}
+
+function searchProducts() {
+
+    let input =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let products =
+        document.querySelectorAll(".product-card");
+
+    products.forEach(card => {
+
+        let title =
+            card.querySelector("h3")
+            .innerText
+            .toLowerCase();
+
+        // split words properly
+        let words = title.split(" ");
+
+        if (words.includes(input)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+
+        // show all when search empty
+        if (input === "") {
+            card.style.display = "block";
+        }
+    });
+}
+// load cart when page opens
+window.onload = displayCart;
+
+
+</script>
+</body>
+</html>

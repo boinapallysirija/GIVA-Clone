@@ -1,0 +1,19 @@
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.post("/add-to-cart", (req, res) => {
+    const product = req.body.productName;
+
+    console.log(product);
+
+    res.send(product + " added to cart");
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
